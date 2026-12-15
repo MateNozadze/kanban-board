@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Compiled TypeScript output
+dist/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Environment / local overrides (თუ დაგჭირდება)
+.env
+.env.local

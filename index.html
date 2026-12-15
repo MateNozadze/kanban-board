@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban Board</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="icon" type="image/png" href="./img/task.png">
+</head>
+<body>
+    <header id="app-header">
+        <h1>Kanban Board</h1>
+        <input type="text" id="search-input" placeholder="Search tasks...">
+        <select name="priority-filter" id="priority-filter">
+            <option value="all" selected>All priorities</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+        </select>
+    </header>
+
+    <form id="task-form">
+        <input type="text" name="task-title" id="task-title-input" placeholder="New task..." required>
+        <select name="task-priority" id="task-priority-select">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+        </select>
+        <button type="submit" id="task-submit-btn">Add Task</button>
+        <span id="status-message" aria-live="polite"></span>
+    </form>
+
+    <main id="board-container">
+        <section class="column" data-status="todo">
+            <h2 id="todo-heading">To Do</h2>
+            <div class="task-list" id="todo-tasks" data-status="todo"></div>
+        </section>
+
+        <section class="column" data-status="in-progress">
+            <h2 id="in-progress-heading">In Progress</h2>
+            <div class="task-list" id="in-progress-tasks" data-status="in-progress"></div>
+        </section>
+
+        <section class="column" data-status="done">
+            <h2 id="done-heading">Done</h2>
+            <div class="task-list" id="done-tasks" data-status="done"></div>
+        </section>
+    </main>
+
+    <script type="module" src="./dist/main.js"></script>
+</body>
+</html>
